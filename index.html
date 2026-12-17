@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marigold Table</title>
+<meta name="claude:search" content="A website for a fictional brunch restaurant, Marigold Table, with an illustrated table-top carousel, menus, a to-go basket and reservation forms. White, airy design with a marigold accent.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--soft:#f3f2ee;--line:#ddd;--gold:#d99a1e;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171715;--fg:#f4f2ec;--soft:#24231f;--line:#3b3a35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171715;--fg:#f4f2ec;--soft:#24231f;--line:#3b3a35;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Karla,sans-serif}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px 5vw}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;font-weight:600}
+.logo{font-size:1.6rem;text-decoration:none;color:var(--fg)}.logo b{color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}nav a{color:var(--fg);text-decoration:none;border-bottom:2px solid transparent}nav a[aria-current]{border-color:var(--gold)}
+.hero{position:relative}.hero svg{display:block;width:100%;height:clamp(300px,70vh,640px)}
+.hero button{position:absolute;top:45%;background:#1a1a1a99;color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:24px}
+#prev{left:12px}#next{right:12px}
+section{max-width:760px;margin:auto;padding:40px 24px;display:none}
+.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:14px 0}.row p{margin:0}
+button,input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 14px}
+button{cursor:pointer}button.go,.on{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+form{display:grid;gap:12px}label{display:grid;gap:4px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+footer{background:var(--soft);padding:32px 5vw;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+.p{transform-box:fill-box;transform-origin:center;animation:pop .9s cubic-bezier(.2,1.4,.4,1) backwards,float 5s ease-in-out 1s infinite alternate}
+.p:nth-of-type(2){animation-delay:.18s,1.6s}.p:nth-of-type(3){animation-delay:.36s,2.2s}
+section,header{animation:rise .6s ease-out}
+.row,details{animation:rise .5s ease-out backwards}.row:nth-child(2),details:nth-child(2){animation-delay:.1s}.row:nth-child(3),details:nth-child(3){animation-delay:.2s}.row:nth-child(n+4),details:nth-child(n+4){animation-delay:.3s}
+button,nav a,.row{transition:transform .2s,border-color .2s}button:hover{transform:scale(1.08)}nav a:hover{transform:translateY(-3px);border-color:var(--gold)}.row:hover{transform:translateX(8px)}
+.logo b{display:inline-block;animation:hop 1.8s ease-in-out infinite}
+}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-25deg)}}
+@keyframes float{to{transform:translateY(-10px) rotate(3deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes hop{50%{transform:translateY(-6px)}}
+#burger{display:none}
+@media(max-width:600px){#burger{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}nav a{padding:10px 0}.hero svg{height:auto;aspect-ratio:2/3}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#home">Marigold Table<b>.</b></a><button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"></nav></header>
+<main>
+<div class="hero" id="hero"><div id="art"></div><button id="prev" aria-label="Previous picture">‹</button><button id="next" aria-label="Next picture">›</button></div>
+<section id="menus"><h2>Menus</h2><div id="tabs"></div><div id="list"></div></section>
+<section id="to-go"><h2>To go</h2><div id="shop"></div><h3 id="basket" aria-live="polite">Your basket is empty.</h3></section>
+<section id="reservations"><h2>Reserve a table</h2><form>
+<label>Name<input required></label><label>Email<input type="email" required></label><label>Date<input type="date" required></label><label>Time<input type="time" min="09:00" max="21:00" required></label><label>Guests<input type="number" min="1" max="10" value="2" required></label>
+<button class="go">Request table</button><p role="status"></p></form></section>
+<section id="events"><h2>Private events</h2><p>Our garden room seats 30 for birthdays, showers and long team lunches.</p><form><label>Name<input required></label><label>Email<input type="email" required></label><label>Tell us about your event<textarea rows="4" required></textarea></label><button class="go">Send inquiry</button><p role="status"></p></form></section>
+<section id="gifts"><h2>Gift cards</h2><p>Choose an amount.</p><div id="cards"></div><p id="gift" role="status"></p></section>
+<section id="faq"><h2>Questions</h2><div id="qs"></div></section>
+<section id="about"><h2>About us</h2><p>Marigold Table began as a Sunday supper among neighbors and never quite stopped. We cook slow mornings and easy evenings.</p><p>Open daily, 9 am to 10 pm<br>12 Example Lane (sample address)<br>hello@example.com</p></section>
+</main>
+<footer><span class="logo">Marigold Table<b>.</b></span><p>Open daily, 9 am to 10 pm</p></footer>
+<script>
+const $=id=>document.getElementById(id);
+const pages={menus:'Menus','to-go':'To Go',reservations:'Reservations',events:'Private Events',gifts:'Gift Cards',faq:'FAQ',about:'About'};
+$('nav').innerHTML=Object.entries(pages).map(([k,v])=>`<a href="#${k}">${v}</a>`).join('');
+function route(){const h=location.hash.slice(1),p=pages[h]?h:'';$('hero').style.display=p?'none':'';document.querySelectorAll('section').forEach(s=>s.style.display=s.id===p?'block':'none');document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+const c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const g=s=>`<g class="p">${s}</g>`;
+const plate=(x,y,r)=>c(x+6,y+10,r,'#0002')+c(x,y,r,'#fff')+c(x,y,r*.82,'#f6f5f1');
+const bits=(x,y,cols,s)=>Array.from({length:22},(_,i)=>{const d=Math.sqrt(i)*s,a=i*2.4;return `<rect x="${x+d*Math.cos(a)-22}" y="${y+d*Math.sin(a)-20}" width="44" height="40" rx="12" fill="${cols[i%cols.length]}" transform="rotate(${i*37} ${x+d*Math.cos(a)} ${y+d*Math.sin(a)})"/>`}).join('');
+const cup=(x,y,f)=>g(plate(x,y,120)+c(x,y,82,'#fff')+c(x,y,70,f)+`<path d="M${x} ${y+45}C${x-70} ${y} ${x-30} ${y-60} ${x} ${y-25}C${x+30} ${y-60} ${x+70} ${y} ${x} ${y+45}Z" fill="#fbf5e8"/>`);
+const eggs=(x,y)=>g(plate(x,y,150)+c(x,y,110,'#b8432a')+[[-45,-25],[45,0],[-15,50]].map(([a,b])=>c(x+a,y+b,35,'#fff6e6')+c(x+a,y+b,15,'#f2a81d')).join('')+bits(x,y,['#4f7a3a00','#4f7a3a00','#8d2f1d55'],18));
+const food=(x,y,cols)=>g(plate(x,y,150)+bits(x,y,cols,21));
+const scenes=[
+food(190,270,['#d98a24','#b8641c','#e8a93a'])+cup(500,250,'#8fae3c')+eggs(840,330),
+eggs(220,300)+cup(520,200,'#b57a45')+food(810,290,['#c9304a','#f0a23b','#6b8f3a','#4b3a7a']),
+food(200,250,['#e7b562','#c98a3c'])+eggs(530,340)+cup(850,190,'#8a5a38')];
+let n=0;const show=d=>{n=(n+d+3)%3;$('art').innerHTML=`<svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated brunch table seen from above"><rect width="1000" height="900" fill="#e9e6de"/>${scenes[n]}</svg>`;
+if(!phone.matches)return;const s=$('art').firstChild;s.setAttribute('viewBox','0 0 600 900');
+s.querySelectorAll('.p').forEach((p,i)=>{const o=p.querySelector('circle'),[x,y]=[[190,170],[410,450],[200,730]][i],w=document.createElementNS(s.namespaceURI,'g');w.setAttribute('transform',`translate(${x-o.getAttribute('cx')+6} ${y-o.getAttribute('cy')+10})`);p.replaceWith(w);w.append(p)})};
+const phone=matchMedia('(max-width:600px)');phone.onchange=()=>show(0);show(0);
+$('burger').onclick=()=>$('burger').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+addEventListener('hashchange',()=>{$('nav').classList.remove('open');$('burger').setAttribute('aria-expanded',false)});
+$('prev').onclick=()=>show(-1);$('next').onclick=()=>show(1);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>show(1),6000);
+const menu={Brunch:[['Honey Ricotta Pancakes','Whipped ricotta, warm honey',17],['Green Shakshuka','Eggs, spinach, herbs, flatbread',18],['Smoked Paprika Potatoes','Garlic yogurt',9],['Miso Mushroom Toast','Sourdough, scallion',16]],Dinner:[['Lemon Herb Half Chicken','Pan juices, greens',28],['Brown Butter Gnocchi','Sage, parmesan',24],['Charred Carrot Salad','Dates, pistachio',15]],Drinks:[['Matcha Latte','Oat or whole milk',6],['Cardamom Cold Brew','Lightly sweet',6],['Blood Orange Spritz','Sparkling, no alcohol',11]]};
+const row=([a,b,p],add)=>`<div class="row"><div><h3 style="margin:0">${a}</h3><p>${b}</p></div><div>$${p} ${add?`<button data-p="${p}">Add</button>`:''}</div></div>`;
+function tab(t){$('tabs').innerHTML=Object.keys(menu).map(k=>`<button class="${k===t?'on':''}">${k}</button> `).join('');$('list').innerHTML=menu[t].map(i=>row(i)).join('')}
+tab('Brunch');$('tabs').onclick=e=>e.target.matches('button')&&tab(e.target.textContent);
+$('shop').innerHTML=menu.Brunch.map(i=>row(i,1)).join('');
+let count=0,total=0;$('shop').onclick=e=>{const p=+e.target.dataset.p;if(p){total+=p;$('basket').textContent=`Basket: ${++count} item${count>1?'s':''}, $${total}. This is a demo, so no order is sent.`}};
+document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('[role=status]').textContent='Thanks! This is a demo, so nothing was actually sent.';});
+$('cards').innerHTML=[25,50,100].map(v=>`<button>$${v}</button> `).join('');
+$('cards').onclick=e=>e.target.matches('button')&&($('gift').textContent=`${e.target.textContent} card selected. This demo takes no payment.`);
+$('qs').innerHTML=[['Do you take walk-ins?','Yes, whenever a table is free.'],['Are there vegetarian dishes?','Yes, on both brunch and dinner menus.'],['Can you handle allergies?','Tell your server before ordering.'],['Is there parking?','Street parking is nearby.'],['Are dogs welcome?','On the patio.'],['Can I bring a cake?','Yes, just let us know ahead.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+</script>
+</body>
+</html>
